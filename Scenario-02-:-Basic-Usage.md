@@ -1,5 +1,4 @@
-    - maya vsm-create ( creates a new vsm, provisioning one volume (1 longhorn controller and 1 replica ) 
-
+- maya vsm-create ( creates a new vsm, provisioning one volume (1 longhorn controller and 1 replica )
 - maya vsm-list ( list the running VSMs )
 - maya vsm-list <name of the vsm> (list the vsm details)
 - From a different machine, connect to the vsm using iscsiadm ( ip address, port, iqn were obtained using the maya vsm-list <vsm-name> )
