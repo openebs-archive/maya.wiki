@@ -1,6 +1,0 @@
-- Start with an Ubuntu Physical Box / VM
-- download the released maya.tar.gz
-- extract maya ( tar zxvf and chmod )
-- maya install server ( default is server) [ Installs all the components required for server and starts the maya server)
-- maya install openebs --serverip=.. (default server ip is local ) (Installs/sets up the current node for running openebs VSMs) 
-- maya status
