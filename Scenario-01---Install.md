@@ -1,6 +1,12 @@
+[TODO : Basic description and fill in the deployment diagram depicting - 1 maya server and 2 openebs nodes  ]
+
 #Prerequisites
 * VM or Server with Linux (say Ubuntu 16.04)
-* Minimum System Requirements:
+* Minimum System Requirements (Maya Server):
+  - 2 CPU / vCPU
+  - 1GB RAM
+  - 20GB Hard Disk
+* Minimum System Requirements (OpenEBS Node):
   - 2 CPU / vCPU
   - 1GB RAM
   - 100GB Hard Disk
@@ -28,6 +34,7 @@
 - Depends on Step 1 and Step 2
 - If serverip is not specified, assumes that maya server is locally installed.
 - Will create the store directory as persistent store 
+- The options like server-ip, store, cachedir, vsm-nw, vsm-interface can be specified via a configuration file. 
 
 (4) List the installed maya servers and openebs nodes. 
 
