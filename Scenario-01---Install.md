@@ -19,9 +19,10 @@
 
 (3) Setup OpenEBS Node
 
-   maya install openebs --serverip=.. 
+   maya install openebs [--serverip=172.18.0.1]
 
-- (default server ip is local ) (Installs/sets up the current node for running openebs VSMs) 
+- default server ip is local
+- Installs/sets up the current node for running openebs VSMs
 
 (4) Check the maya nodes status
 
