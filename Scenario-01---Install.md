@@ -5,25 +5,29 @@
   - 1GB RAM
   - 100GB Hard Disk
   
-# Steps
-(1) Download and install maya 
+# User Steps
+(1) Download and install maya
 
     curl -fsSL "http://get.openebs.io/maya-0.1.tar.gz" -o maya.tar.gz
     tar -xzf maya.tar.gz -C /usr/local
     maya version
 
-(2) Setup the Maya Server 
+(2) Setup the maya server 
+- Depends on Step 1
+- The server IP is required when installing the maya server on a second node. 
+- If no IP is specified, the current node will be treated as the master maya server. 
 
-    maya install [server]
+    maya install [--serverip=172.18.0.1]
 
 
-(3) Setup OpenEBS Node
+(3) Configure a server as an OpenEBS node. 
+- Depends on Step 1 and Step 2
+- If serverip is not specified, assumes that maya server is locally installed.
+- Will create the store directory as persistent store 
 
-   maya install openebs [--serverip=172.18.0.1]
+    maya install openebs [--serverip=172.18.0.1] [--store=/opt/openebs/store/]
 
-- default server ip is local
-- Installs/sets up the current node for running openebs VSMs
 
-(4) Check the maya nodes status
+(4) List the installed maya servers and openebs nodes. 
 
     maya status
