@@ -13,20 +13,21 @@
     maya version
 
 (2) Setup the maya server 
-- Depends on Step 1
-- The server IP is required when installing the maya server on a second node. 
-- If no IP is specified, the current node will be treated as the master maya server. 
 
     maya install [--serverip=172.18.0.1]
 
 
+- Depends on Step 1
+- The server IP is required when installing the maya server on a second node. 
+- If no IP is specified, the current node will be treated as the master maya server. 
+
 (3) Configure a server as an OpenEBS node. 
-- Depends on Step 1 and Step 2
-- If serverip is not specified, assumes that maya server is locally installed.
-- Will create the store directory as persistent store 
 
     maya install openebs [--serverip=172.18.0.1] [--store=/opt/openebs/store/]
 
+- Depends on Step 1 and Step 2
+- If serverip is not specified, assumes that maya server is locally installed.
+- Will create the store directory as persistent store 
 
 (4) List the installed maya servers and openebs nodes. 
 
