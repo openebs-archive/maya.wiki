@@ -1,4 +1,4 @@
-[TODO : Basic description and fill in the deployment diagram depicting - 1 maya server and 2 openebs nodes  ]
+[TODO : Fill description and deployment diagram depicting - 1 maya server and 2 openebs nodes  ]
 
 #Prerequisites
 * VM or Server with Linux (say Ubuntu 16.04)
