@@ -16,26 +16,27 @@
 
     curl -fsSL "http://get.openebs.io/maya-0.1.tar.gz" -o maya.tar.gz
     tar -xzf maya.tar.gz -C /usr/local
-    maya version
+    mayactl version
 
-(2) Setup the maya server 
+(2) Setup management node 
 
-    maya install [--serverip=172.18.0.1]
+    mayactl install [--join-ip=172.18.0.1]
 
 
 - Depends on Step 1
-- The server IP is required when installing the maya server on a second node. 
-- If no IP is specified, the current node will be treated as the master maya server. 
+- The join-ip is required when installing additional maya management nodes.
+- If no IP is specified, the current node will be treated as the master maya management node. 
+- Additional options like --listen-ip, --config, --db-store are also available for specifying the listening ip address, specifying the additional configuration in an yaml/hcl file, configuration store
 
-(3) Configure a server as an OpenEBS node. 
+(3) Setup storage node. 
 
-    maya install openebs [--serverip=172.18.0.1] [--store=/opt/openebs/store/]
+    mayactl install storage-node [--join-ip=172.18.0.1] [--peristent-store=/opt/openebs/store/]
 
 - Depends on Step 1 and Step 2
-- If serverip is not specified, assumes that maya server is locally installed.
-- Will create the store directory as persistent store 
+- If join-ip is not specified, assume that maya management node is locally installed.
+- persistent-store is where the data will be stored by the VSMs. This store can be an an ZFS pool created from underlying disks. 
 - The options like server-ip, store, cachedir, vsm-nw, vsm-interface can be specified via a configuration file. 
 
-(4) List the installed maya servers and openebs nodes. 
+(4) List the installed maya management and storage nodes. 
 
-    maya status
+    mayactl status
