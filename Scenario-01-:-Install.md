@@ -15,7 +15,7 @@
 (1) Download and install maya
 
     curl -fsSL "http://get.openebs.io/maya-0.1.tar.gz" -o maya.tar.gz
-    tar -xzf maya.tar.gz -C /usr/local
+    sudo tar -xzf maya.tar.gz -C /usr/local
     mayactl version
 
 (2) Setup management node 
