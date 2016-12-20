@@ -2,6 +2,7 @@
 
 #Prerequisites
 * VM or Server with Linux (say Ubuntu 16.04)
+* Install - unzip, wget utilities
 * Minimum System Requirements (Maya Server):
   - 2 CPU / vCPU
   - 1GB RAM
@@ -14,8 +15,9 @@
 # User Steps
 (1) Download and install maya
 
-    curl -fsSL "http://get.openebs.io/maya-0.1.tar.gz" -o maya.tar.gz
-    sudo tar -xzf maya.tar.gz -C /usr/local
+    wget https://github.com/openebs/maya/releases/download/0.0.2/maya-linux_amd64.zip
+    unzip maya-linux_amd64.zip
+    sudo cp mayactl /usr/bin
     mayactl version
 
 (2) Setup management node 
