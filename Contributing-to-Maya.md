@@ -40,10 +40,10 @@ vagrant@server-01:/opt/gopath/src/github.com/openebs/maya$ maya setup-omm
 #### OpenEBS Host (host)
 
 ```
-vagrant ssh client-01
-cd /opt/gopath/src/github.com/openebs/maya
-make dev
-mayactl install-openebs --master-ips=<server-01 ip>
+vagrant ssh server-01
+vagrant@server-01:~$ cd /opt/gopath/src/github.com/openebs/maya/
+vagrant@server-01:/opt/gopath/src/github.com/openebs/maya$ make dev
+vagrant@server-01:/opt/gopath/src/github.com/openebs/maya$ maya setup-host -master-ips=172.28.128.3
 ```
 
 
