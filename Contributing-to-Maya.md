@@ -28,16 +28,16 @@ You will have the following VMs created for you:
 
 ### Building and installing
 
-#### Contributing to maya server modules 
+#### OpenEBS Maya Master (omm)
 
 ```
 vagrant ssh server-01
-cd /opt/gopath/src/github.com/openebs/maya
-make dev
-mayactl install-maya
+vagrant@server-01:~$ cd /opt/gopath/src/github.com/openebs/maya/
+vagrant@server-01:/opt/gopath/src/github.com/openebs/maya$ make dev
+vagrant@server-01:/opt/gopath/src/github.com/openebs/maya$ maya setup-omm
 ```
 
-#### Contributing to maya server modules 
+#### OpenEBS Host (host)
 
 ```
 vagrant ssh client-01
