@@ -1,5 +1,7 @@
 ## Setting up maya build/development environment
 
+Since maya is installed both on the management servers and on the openebs hosts, the development environment comprises of server and client VMs. By default the vagrant file will launch a single server VM and two client VMs. The same repository is mounted on to both server and clients, allowing you to modify the code either on the host/VMs and allowing you to build and install. 
+
 ### Pre-requisites
 
 - Linux Host ( say Ubuntu )
@@ -8,7 +10,7 @@
 - Git
 - Create a development folder ( say ~/github/openebs )
 
-### Steps
+### Fire-up the VMs. 
 
 In your linux host
 
@@ -18,6 +20,30 @@ cd ~/github/openebs
 git clone https://github.com/openebs/maya.git
 cd maya
 vagrant up
-vagrant ssh
 ```
+You will have the following VMs created for you:
+- server-01
+- client-01
+- client-02
+
+### Building and installing
+
+#### Contributing to maya server modules 
+
+```
+vagrant ssh server-01
+cd /opt/gopath/src/github.com/openebs/maya
+make dev
+mayactl install-maya
+```
+
+#### Contributing to maya server modules 
+
+```
+vagrant ssh client-01
+cd /opt/gopath/src/github.com/openebs/maya
+make dev
+mayactl install-openebs --master-ips=<server-01 ip>
+```
+
 
