@@ -17,17 +17,16 @@ The Vagrant also mounts the same checked out maya code repository into all the s
 - Virtual Box 
 - Vagrant
 - Git
-- Create a development folder ( say ~/github/openebs )
+- Create a development folder ( say **openebs** )
 
 ### Fire-up the VMs. 
 
 In your linux host
 
 ```
-mkdir -p ~/github/openebs
-cd ~/github/openebs
-git clone https://github.com/openebs/maya.git
-cd maya
+mkdir openebs
+cd openebs && git clone https://github.com/openebs/maya.git
+cd maya 
 vagrant up
 ```
 You will have the following VMs created for you:
