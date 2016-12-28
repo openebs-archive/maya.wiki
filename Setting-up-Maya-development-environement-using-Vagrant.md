@@ -19,7 +19,7 @@ The Vagrant also mounts the same checked out maya code repository into all the s
 - Git
 - Create a development folder ( say **openebs** )
 
-### Fire-up the VMs. 
+### Fire-up the Development VMs. 
 
 In your linux host
 
@@ -30,9 +30,9 @@ cd maya
 vagrant up
 ```
 You will have the following VMs created for you:
-- master-01
-- host-01
-- host-02
+- **master-01** will be installed and configured with maya server components - nomad server, consul server, etc,. 
+- **host-01** and **host-02** will be installed with openebs storage components like docker for running VSMs, nomad and consul clients, etc., 
+- **client-01** a test client to consume to iSCSI storage exposed via the OpenEBS VSMs, installed with open-iscsi, fio etc.,
 
 ### Building and installing
 
