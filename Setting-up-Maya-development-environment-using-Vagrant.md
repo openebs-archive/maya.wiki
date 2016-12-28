@@ -58,20 +58,27 @@ vagrant@host-01:/opt/gopath/src/github.com/openebs/maya$ maya setup-osh -omm-ips
 
 ### Create a VSM
 
-```
-vagrant ssh server-01
-vagrant@server-01:~$ cd /opt/gopath/src/github.com/openebs/maya/
-vagrant@server-01:~$ maya vsm-create ./demo/jobs/demo1-vsm1.hcl
-# NOTE: 
-# It may take a while, if the jiva-image used is not available on local client. 
-# Use the next commands to check the allocation/running status.
+Some sample VSM spec are present in the github.com/openebs/maya/demo/jobs/demo-vsm1.hcl. The IP address for the controller and replica's are used assuming the Vagrant static IPs are in the 172.28.128.0/24 subnet. The persistent store for replica's is created if not already present by maya. 
 
-vagrant@server-01:/opt/gopath/src/github.com/openebs/maya$ maya vsm-list
-ID     Type     Priority  Status
-demo1  service  50        running
-vagrant@server-01:/opt/gopath/src/github.com/openebs/maya$ maya vsm-list demo1
-ID          = demo1
-Name        = demo1
+NOTE: 
+It may take a while, if the jiva-image used is not available on local client. 
+Use the next commands to check the allocation/running status.
+
+```
+vagrant ssh master-01
+
+vagrant@master-01:/opt/gopath/src/github.com/openebs/maya$ maya vsm-create ./demo/jobs/demo-vsm1.hcl
+==> Monitoring evaluation "9f3dc6e2"
+    Evaluation triggered by job "demo-vsm1"
+    Allocation "fede9316" created: node "bc395187", group "rep-store1"
+    Allocation "3ccbc394" created: node "e5179251", group "demo-vsm1-ctl"
+    Allocation "41786d86" created: node "e5179251", group "rep-store2"
+    Evaluation status changed: "pending" -> "complete"
+==> Evaluation "9f3dc6e2" finished with status "complete"
+
+vagrant@master-01:/opt/gopath/src/github.com/openebs/maya$ maya vsm-list demo-vsm1
+ID          = demo-vsm1
+Name        = demo-vsm1
 Type        = service
 Priority    = 50
 Datacenters = dc1
@@ -79,15 +86,18 @@ Status      = running
 Periodic    = false
 
 Summary
-Task Group   Queued  Starting  Running  Failed  Complete  Lost
-vsm1-ctl     0       0         1        0       0         0
-vsm1-store1  0       0         1        0       0         0
+Task Group     Queued  Starting  Running  Failed  Complete  Lost
+demo-vsm1-ctl  0       0         1        0       0         0
+rep-store1     0       0         1        0       0         0
+rep-store2     0       0         1        0       0         0
 
 Allocations
-ID        Eval ID   Node ID   Task Group   Desired  Status   Created At
-32783a90  e5627638  f68fab0c  vsm1-ctl     run      running  12/27/16 12:05:53 UTC
-4b40fc13  e5627638  f68fab0c  vsm1-store1  run      running  12/27/16 12:05:53 UTC
-vagrant@server-01:/opt/gopath/src/github.com/openebs/maya$ 
+ID        Eval ID   Node ID   Task Group     Desired  Status   Created At
+3ccbc394  9f3dc6e2  e5179251  demo-vsm1-ctl  run      running  12/28/16 12:33:22 UTC
+41786d86  9f3dc6e2  e5179251  rep-store2     run      running  12/28/16 12:33:22 UTC
+fede9316  9f3dc6e2  bc395187  rep-store1     run      running  12/28/16 12:33:22 UTC
+vagrant@master-01:/opt/gopath/src/github.com/openebs/maya$ 
+
 ```
 
 
