@@ -45,13 +45,15 @@ vagrant@master-01:/opt/gopath/src/github.com/openebs/maya$ make dev
 vagrant@master-01:/opt/gopath/src/github.com/openebs/maya$ maya setup-omm
 ```
 
-#### OpenEBS Host (host)
+#### OpenEBS Storage Host (osh)
+
+Repeat the following for each of the host VMs.
 
 ```
-vagrant ssh server-01
-vagrant@server-01:~$ cd /opt/gopath/src/github.com/openebs/maya/
-vagrant@server-01:/opt/gopath/src/github.com/openebs/maya$ make dev
-vagrant@server-01:/opt/gopath/src/github.com/openebs/maya$ maya setup-osh -omm-ips=172.28.128.3
+vagrant ssh host-01
+vagrant@host-01:~$ cd /opt/gopath/src/github.com/openebs/maya/
+vagrant@host-01:/opt/gopath/src/github.com/openebs/maya$ make dev
+vagrant@host-01:/opt/gopath/src/github.com/openebs/maya$ maya setup-osh -omm-ips=172.28.128.3
 ```
 
 ### Create a VSM
